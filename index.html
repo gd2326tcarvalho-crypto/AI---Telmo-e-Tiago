@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doping no Desporto • Ciência, Saúde e Ética</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --text: #e6edf3;
+      --accent: #ff4d4d;
+      --card: #161b22;
+      --border: #30363d;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
+    header {
+      height: 100vh;
+      min-height: 600px;
+      background: linear-gradient(135deg, #000 0%, #1a0000 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(255,77,77,0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .title {
+      font-size: clamp(4.5rem, 12vw, 9rem);
+      color: var(--accent);
+      text-shadow: 0 0 40px rgba(255,77,77,0.6);
+      animation: pulse 4s infinite alternate;
+    }
+    @keyframes pulse { to { text-shadow: 0 0 80px rgba(255,77,77,0.9); } }
+    .subtitle { font-size: 1.8rem; max-width: 800px; margin: 1.5rem 0; opacity: 0.9; }
+    .authors {
+      margin-top: 3rem;
+      font-size: 1.3rem;
+      opacity: 0.8;
+    }
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 1.2rem;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover { color: var(--accent); transform: scale(1.08); }
+    section {
+      padding: 8rem 5% 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin: 2.5rem 0;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s ease-out;
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(255,77,77,0.18);
+      border-color: var(--accent);
+    }
+    .highlight { color: var(--accent); font-weight: bold; }
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: #000;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      opacity: 0.7;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 3rem;
+      font-size: 1.1rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(12px); }
+    }
+    @media (max-width: 768px) {
+      nav { flex-direction: column; gap: 1rem; }
+      nav a { margin: 0.4rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div style="font-size:1.4rem; font-weight:bold; color:var(--accent);">DOPING NO DESPORTO</div>
+    <div>
+      <a href="#intro">Introdução</a>
+      <a href="#desenvolvimento">Desenvolvimento</a>
+      <a href="#etica">Discussão Ética</a>
+      <a href="#conclusao">Conclusão</a>
+      <a href="#biblio">Bibliografia</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1 class="title">DOPING</h1>
+    <p class="subtitle">
+      Ciência, Saúde dos Atletas, Evolução do Doping, Justiça Desportiva e Controlo Antidopagem
+    </p>
+    <div class="authors">
+      Trabalho realizado por:<br>
+      <strong>Telmo Carvalho Nº11</strong><br>
+      <strong>Tiago Peito Nº12</strong><br>
+      Escola Secundária António Nobre
+    </div>
+    <div class="scroll-hint">↓ Desliza para explorar ↓</div>
+  </header>
+
+  <section id="intro">
+    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Introdução</h2>
+    <div class="card">
+      <p>O <span class="highlight">doping</span> no desporto é uma das maiores ameaças à essência do desporto moderno: a competição justa, o respeito pelo corpo e a valorização do esforço humano genuíno.</p>
+      <p>Neste trabalho analisamos como a ciência evoluiu para criar e detetar substâncias dopantes, os graves impactos na saúde dos atletas, os sistemas de controlo antidopagem e as questões éticas e de justiça desportiva que esta prática levanta.</p>
+    </div>
+  </section>
+
+  <section id="desenvolvimento" style="background:#0a0e14;">
+    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Desenvolvimento</h2>
+    
+    <div class="card">
+      <h3>Evolução científica do doping</h3>
+      <p>O uso de substâncias para melhorar o desempenho existe desde a Antiguidade (estimulantes, álcool, plantas). No século XX surgem os esteroides anabolizantes (década de 1950), EPO (anos 80-90), hormonas de crescimento e, mais recentemente, moduladores seletivos de receptores androgénicos e micro-dosagem.</p>
+      <p>A ciência corre em paralelo: quem inova no doping, e quem inova na deteção (passaporte biológico do atleta, análises genéticas, re-análises com métodos mais avançados anos depois).</p>
+    </div>
+
+    <div class="card">
+      <h3>Impacto na saúde dos atletas</h3>
+      <p>O preço da vantagem artificial é elevado:</p>
+      <ul style="margin:1.5rem 0; padding-left:2rem;">
+        <li>Problemas cardiovasculares graves (hipertensão, enfartes, arritmias)</li>
+        <li>Danificação hepática e renal</li>
+        <li>Desregulação hormonal (infertilidade, virilização em mulheres, ginecomastia em homens)</li>
+        <li>Riscos psiquiátricos (depressão, agressividade, dependência)</li>
+        <li>Casos extremos: morte súbita em competição</li>
+      </ul>
+      <p>Muitos efeitos só aparecem anos depois — o atleta "vence hoje, paga amanhã".</p>
+    </div>
+
+    <div class="card">
+      <h3>Justiça desportiva, controlo e antidoping</h3>
+      <p>A <span class="highlight">WADA</span> (Agência Mundial Antidopagem) e os códigos nacionais tentam equilibrar:</p>
+      <ul style="margin:1.5rem 0; padding-left:2rem;">
+        <li>Listas anuais de substâncias proibidas</li>
+        <li>Controlo in-competition e out-of-competition</li>
+        <li>Passaporte Biológico do Atleta</li>
+        <li>Sanções severas (suspensões de 2 a 4 anos, ou vitalícias em reincidência)</li>
+        <li>Justiça desportiva vs. justiça comum (debate em aberto)</li>
+      </ul>
+      <p>Mas o dilema persiste: é possível vencer completamente o doping numa corrida tecnológica constante?</p>
+    </div>
+  </section>
+
+  <section id="etica">
+    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Discussão Ética</h2>
+    <div class="card">
+      <p>O doping viola o <span class="highlight">fair-play</span>, a igualdade de oportunidades e o espírito do desporto.</p>
+      <p>É justo um atleta limpo competir contra um dopado? É ético sacrificar a saúde por medalhas? Pressão de patrocinadores, treinadores e até famílias contribui para normalizar o risco.</p>
+      <p>Reflexão crítica: o desporto de alto rendimento valoriza mais a vitória ou o ser humano? A resposta define o futuro do desporto.</p>
+    </div>
+  </section>
+
+  <section id="conclusao" style="background:#1a0000;">
+    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Conclusão</h2>
+    <div class="card">
+      <p>O doping não é apenas uma fraude desportiva — é um atentado à saúde, à ética e à própria essência do desporto.</p>
+      <p style="font-size:1.4rem; margin:2rem 0;">A nossa opinião fundamentada: <strong style="color:var(--accent);">A vitória limpa vale infinitamente mais do que qualquer recorde obtido com substâncias proibidas.</strong></p>
+      <p>A educação, a fiscalização rigorosa e a valorização do esforço genuíno são o único caminho para proteger os atletas e preservar o verdadeiro espírito olímpico e desportivo.</p>
+    </div>
+  </section>
+
+  <section id="biblio">
+    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Bibliografia</h2>
+    <div class="card">
+      <ul style="list-style:none; padding:0;">
+        <li>World Anti-Doping Agency (WADA) — Código Mundial Antidopagem (atualizado)</li>
+        <li>Artigos científicos sobre impactos do doping na saúde (PMC, ScienceDirect)</li>
+        <li>Revistas desportivas e jurídicas portuguesas e brasileiras (ex: Revista Brasileira de Medicina do Esporte)</li>
+        <li>Documentos da ADOP (Agência Antidopagem de Portugal)</li>
+        <li>Wikipedia e portais de referência (com consulta cruzada de fontes primárias)</li>
+      </ul>
+      <p style="margin-top:2rem; font-style:italic;">Nota: as fontes foram consultadas em março de 2026 e incluem publicações recentes sobre evolução do controlo antidopagem.</p>
+    </div>
+  </section>
+
+  <footer>
+    Trabalho de Escola Secundária António Nobre • Telmo Carvalho Nº11 & Tiago Peito Nº12 • 2026
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
