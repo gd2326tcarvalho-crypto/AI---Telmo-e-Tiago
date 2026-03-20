@@ -3,253 +3,311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Doping no Desporto • Ciência, Saúde e Ética</title>
+  <title>Doping no Desporto • Ciência, Saúde, Ética e Legislação 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
-      --bg: #0d1117;
+      --bg: #0a0e14;
+      --card: #161b22;
       --text: #e6edf3;
       --accent: #ff4d4d;
-      --card: #161b22;
+      --accent-dark: #c0392b;
       --border: #30363d;
+      --correct: #28a745;
+      --wrong: #dc3545;
+      --gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
     }
     * { margin:0; padding:0; box-sizing:border-box; }
-    body {
-      font-family: 'Roboto', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; }
     header {
       height: 100vh;
-      min-height: 600px;
-      background: linear-gradient(135deg, #000 0%, #1a0000 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 0 20px;
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(26,0,0,0.8)), url('https://images.unsplash.com/photo-1512941675423-6b1e6a25f269?auto=format&fit=crop&q=80') center/cover;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative;
     }
-    header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 30% 70%, rgba(255,77,77,0.12), transparent 60%);
-      pointer-events: none;
-    }
-    .title {
-      font-size: clamp(4.5rem, 12vw, 9rem);
-      color: var(--accent);
-      text-shadow: 0 0 40px rgba(255,77,77,0.6);
-      animation: pulse 4s infinite alternate;
-    }
-    @keyframes pulse { to { text-shadow: 0 0 80px rgba(255,77,77,0.9); } }
-    .subtitle { font-size: 1.8rem; max-width: 800px; margin: 1.5rem 0; opacity: 0.9; }
-    .authors {
-      margin-top: 3rem;
-      font-size: 1.3rem;
-      opacity: 0.8;
-    }
+    .title { font-size: clamp(7rem, 18vw, 14rem); color: var(--accent); text-shadow: 0 0 80px rgba(255,77,77,0.8); animation: glow 6s infinite alternate; }
+    @keyframes glow { to { text-shadow: 0 0 120px rgba(255,77,77,1); } }
     nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: rgba(13,17,23,0.92);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
+      position: fixed; top:0; left:0; right:0; background: rgba(10,14,20,0.92); backdrop-filter: blur(15px); z-index: 1000;
+      padding: 1.3rem 7%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);
     }
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-      margin: 0 1.2rem;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-    nav a:hover { color: var(--accent); transform: scale(1.08); }
-    section {
-      padding: 8rem 5% 6rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+    nav .logo { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    nav a { color: var(--text); text-decoration: none; margin: 0 1.5rem; font-weight: 600; transition: 0.4s; }
+    nav a:hover { color: var(--accent); transform: translateY(-4px); }
+    section { padding: 11rem 7% 9rem; max-width: 1400px; margin: 0 auto; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.5rem;
-      margin: 2.5rem 0;
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.9s ease-out;
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 3.2rem; margin: 3.5rem 0;
+      transition: all 0.6s ease; box-shadow: 0 12px 40px rgba(0,0,0,0.6); opacity: 0; transform: translateY(60px);
     }
     .card.visible { opacity: 1; transform: translateY(0); }
-    .card:hover {
-      transform: translateY(-12px);
-      box-shadow: 0 20px 50px rgba(255,77,77,0.18);
-      border-color: var(--accent);
+    .card:hover { transform: translateY(-18px); box-shadow: 0 30px 70px rgba(255,77,77,0.25); border-color: var(--accent); }
+    .highlight { color: var(--accent); font-weight: 700; }
+    .btn-top { position: fixed; bottom: 40px; right: 40px; background: var(--accent); color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; opacity: 0; transition: 0.5s; z-index: 999; box-shadow: 0 5px 15px rgba(255,77,77,0.4); }
+    .btn-top.show { opacity: 1; }
+    footer { text-align: center; padding: 5rem 1rem; background: #000; border-top: 1px solid var(--border); font-size: 1.1rem; opacity: 0.85; }
+
+    /* QUIZ */
+    #quiz { background: var(--gradient); }
+    .progress-bar { height: 12px; background: #2c3e50; border-radius: 6px; margin: 2.5rem 0; overflow: hidden; }
+    .progress { height: 100%; background: var(--accent); width: 0%; transition: width 0.7s ease; }
+    .option { background: #1f2a36; padding: 1.5rem; border-radius: 16px; margin: 1.2rem 0; cursor: pointer; transition: all 0.4s; border: 2px solid transparent; font-size: 1.15rem; }
+    .option:hover { background: #2c3e50; transform: translateX(12px); }
+    .option.selected { border-color: var(--accent); background: #2c3e50; }
+    .feedback { padding: 1.8rem; border-radius: 16px; margin-top: 1.8rem; font-weight: 600; display: none; animation: fadeIn 0.8s; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+    .correct { background: rgba(40,167,69,0.3); color: var(--correct); }
+    .incorrect { background: rgba(220,53,69,0.3); color: var(--wrong); }
+
+    /* Webgrafia */
+    .webgrafia-list { list-style: none; padding: 0; margin: 2rem 0; }
+    .webgrafia-list li { margin: 1.8rem 0; padding-left: 2.5rem; position: relative; font-size: 1.15rem; line-height: 1.6; }
+    .webgrafia-list li::before {
+      content: '\f0c1'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      position: absolute; left: 0; color: var(--accent); font-size: 1.4rem;
     }
-    .highlight { color: var(--accent); font-weight: bold; }
-    footer {
-      text-align: center;
-      padding: 3rem 1rem;
-      background: #000;
-      border-top: 1px solid var(--border);
-      font-size: 0.95rem;
-      opacity: 0.7;
-    }
-    .scroll-hint {
-      position: absolute;
-      bottom: 3rem;
-      font-size: 1.1rem;
-      animation: bounce 2s infinite;
-    }
-    @keyframes bounce {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(12px); }
-    }
-    @media (max-width: 768px) {
-      nav { flex-direction: column; gap: 1rem; }
-      nav a { margin: 0.4rem 1rem; }
+    .webgrafia-list a { color: var(--accent); text-decoration: none; font-weight: 600; transition: 0.3s; }
+    .webgrafia-list a:hover { color: #ff6666; text-decoration: underline; }
+    .webgrafia-note {
+      font-style: italic; margin-top: 3rem; padding: 1.5rem;
+      background: rgba(255,77,77,0.08); border-left: 4px solid var(--accent); border-radius: 8px;
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <div style="font-size:1.4rem; font-weight:bold; color:var(--accent);">DOPING NO DESPORTO</div>
+    <div class="logo">DOPING NO DESPORTO 2026</div>
     <div>
       <a href="#intro">Introdução</a>
-      <a href="#desenvolvimento">Desenvolvimento</a>
-      <a href="#etica">Discussão Ética</a>
+      <a href="#evolucao">Evolução Científica</a>
+      <a href="#saude">Impactos na Saúde</a>
+      <a href="#wada">WADA 2026</a>
+      <a href="#portugal">Portugal / ADoP</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#etica">Ética</a>
+      <a href="#casos">Casos Famosos</a>
       <a href="#conclusao">Conclusão</a>
-      <a href="#biblio">Bibliografia</a>
+      <a href="#webgrafia">Webgrafia</a>
     </div>
   </nav>
 
   <header>
     <h1 class="title">DOPING</h1>
-    <p class="subtitle">
-      Ciência, Saúde dos Atletas, Evolução do Doping, Justiça Desportiva e Controlo Antidopagem
-    </p>
-    <div class="authors">
-      Trabalho realizado por:<br>
-      <strong>Telmo Carvalho Nº11</strong><br>
-      <strong>Tiago Peito Nº12</strong><br>
-      Escola Secundária António Nobre
+    <p style="font-size:2.5rem; max-width:1000px; margin:2rem 0; opacity:0.95;">Ciência vs. Ética: A Luta pelo Desporto Limpo em 2026</p>
+    <div style="font-size:1.6rem; opacity:0.9; margin-top:4rem;">
+      Área de Integração • Professor: Celestino Silva<br>
+      Telmo Carvalho Nº11 • Tiago Peito Nº12<br>
+      Escola Secundária António Nobre • 20 de Março de 2026
     </div>
-    <div class="scroll-hint">↓ Desliza para explorar ↓</div>
   </header>
 
   <section id="intro">
-    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Introdução</h2>
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Introdução</h2>
     <div class="card">
-      <p>O <span class="highlight">doping</span> no desporto é uma das maiores ameaças à essência do desporto moderno: a competição justa, o respeito pelo corpo e a valorização do esforço humano genuíno.</p>
-      <p>Neste trabalho analisamos como a ciência evoluiu para criar e detetar substâncias dopantes, os graves impactos na saúde dos atletas, os sistemas de controlo antidopagem e as questões éticas e de justiça desportiva que esta prática levanta.</p>
+      <p>O doping não é apenas uma violação das regras — é um risco à saúde, à igualdade e ao espírito do desporto. Em 2026, com a Lista Proibida WADA atualizada, novas substâncias monitorizadas e métodos como o uso não-diagnóstico de monóxido de carbono proibido, a batalha tecnológica continua.</p>
+      <p>Este trabalho analisa evolução, impactos, legislação, ética e casos reais.</p>
     </div>
   </section>
 
-  <section id="desenvolvimento" style="background:#0a0e14;">
-    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Desenvolvimento</h2>
-    
+  <section id="evolucao">
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Evolução Científica</h2>
     <div class="card">
-      <h3>Evolução científica do doping</h3>
-      <p>O uso de substâncias para melhorar o desempenho existe desde a Antiguidade (estimulantes, álcool, plantas). No século XX surgem os esteroides anabolizantes (década de 1950), EPO (anos 80-90), hormonas de crescimento e, mais recentemente, moduladores seletivos de receptores androgénicos e micro-dosagem.</p>
-      <p>A ciência corre em paralelo: quem inova no doping, e quem inova na deteção (passaporte biológico do atleta, análises genéticas, re-análises com métodos mais avançados anos depois).</p>
-    </div>
-
-    <div class="card">
-      <h3>Impacto na saúde dos atletas</h3>
-      <p>O preço da vantagem artificial é elevado:</p>
-      <ul style="margin:1.5rem 0; padding-left:2rem;">
-        <li>Problemas cardiovasculares graves (hipertensão, enfartes, arritmias)</li>
-        <li>Danificação hepática e renal</li>
-        <li>Desregulação hormonal (infertilidade, virilização em mulheres, ginecomastia em homens)</li>
-        <li>Riscos psiquiátricos (depressão, agressividade, dependência)</li>
-        <li>Casos extremos: morte súbita em competição</li>
+      <h3>Timeline resumida</h3>
+      <ul style="list-style:none; padding:0; margin:2rem 0;">
+        <li><strong>1950s</strong> – Esteroides anabolizantes surgem</li>
+        <li><strong>1980s-90s</strong> – EPO revoluciona endurance</li>
+        <li><strong>2010s</strong> – Passaporte Biológico + micro-dosagem</li>
+        <li><strong>2026</strong> – Pegmolesatide (EPO-mimético), monitorização de ecdisterona, clarificações em ésteres e inibidores</li>
       </ul>
-      <p>Muitos efeitos só aparecem anos depois — o atleta "vence hoje, paga amanhã".</p>
+      <p>A deteção usa IA, re-análises e biomarcadores avançados.</p>
     </div>
+  </section>
 
+  <section id="saude">
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Impactos na Saúde</h2>
     <div class="card">
-      <h3>Justiça desportiva, controlo e antidoping</h3>
-      <p>A <span class="highlight">WADA</span> (Agência Mundial Antidopagem) e os códigos nacionais tentam equilibrar:</p>
-      <ul style="margin:1.5rem 0; padding-left:2rem;">
-        <li>Listas anuais de substâncias proibidas</li>
-        <li>Controlo in-competition e out-of-competition</li>
-        <li>Passaporte Biológico do Atleta</li>
-        <li>Sanções severas (suspensões de 2 a 4 anos, ou vitalícias em reincidência)</li>
-        <li>Justiça desportiva vs. justiça comum (debate em aberto)</li>
+      <ul style="padding-left:2.5rem; font-size:1.2rem;">
+        <li>Cardiovasculares: tromboses, enfartes (EPO/pegmolesatide)</li>
+        <li>Hepáticos/renais: falência crónica</li>
+        <li>Endócrinos: infertilidade, desregulação hormonal</li>
+        <li>Psicológicos: depressão, agressividade, dependência</li>
+        <li>Risco fatal: mortes súbitas em competição</li>
       </ul>
-      <p>Mas o dilema persiste: é possível vencer completamente o doping numa corrida tecnológica constante?</p>
+      <p style="margin-top:2rem;">Muitos efeitos surgem anos depois — "ganha hoje, paga amanhã".</p>
+    </div>
+  </section>
+
+  <section id="wada" style="background:var(--gradient);">
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">WADA – Lista Proibida 2026</h2>
+    <div class="card">
+      <p>Em vigor desde 1 de janeiro de 2026. Principais novidades:</p>
+      <ul>
+        <li>S1: Clarificação — ésteres de esteroides proibidos também</li>
+        <li>S2: Pegmolesatide adicionado como EPO-mimético</li>
+        <li>S3: Ajuste em intervalos de salmeterol (máx. 200 µg/24h mantido)</li>
+        <li>S4: Adições — ɑ-naphthoflavone (aromatase inhibitor) e BAM15 (AMPK activator) em suplementos</li>
+        <li>M1: Proibição de retirada de sangue (exceto fins médicos/doping control) + novo M1.4: uso não-diagnóstico de CO (aumenta eritropoiese)</li>
+        <li>M3: Proibição expandida para componentes celulares (núcleos, mitocôndrias)</li>
+      </ul>
+      <p>Fonte oficial: <a href="https://www.wada-ama.org/en/resources/2026-prohibited-list" target="_blank" style="color:var(--accent);">WADA 2026</a></p>
+    </div>
+  </section>
+
+  <section id="portugal">
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Portugal – ADoP e Legislação</h2>
+    <div class="card">
+      <p><strong>Lei n.º 81/2021</strong> adota o Código WADA. <strong>ADoP</strong> gere controlos, passaporte biológico e sanções.</p>
+      <p><strong>Portaria n.º 431/2025</strong> (4 dez 2025) aprova a Lista 2026 no Diário da República.</p>
+      <p>Sanções: 2-4 anos (1ª infração grave), vitalícia em reincidência. Responsabilidade estrita: atleta responde sempre.</p>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Quiz – 12 Perguntas 2026</h2>
+    <div class="card" style="max-width:950px; margin:0 auto;">
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <div id="quiz-questions"></div>
+      <div id="quiz-result" style="display:none; text-align:center; font-size:2.5rem; margin:5rem 0;"></div>
+      <button id="restart-btn" style="display:none; margin:3rem auto; padding:1.2rem 3rem; font-size:1.4rem;">Tentar Novamente</button>
     </div>
   </section>
 
   <section id="etica">
-    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Discussão Ética</h2>
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Discussão Ética</h2>
     <div class="card">
-      <p>O doping viola o <span class="highlight">fair-play</span>, a igualdade de oportunidades e o espírito do desporto.</p>
-      <p>É justo um atleta limpo competir contra um dopado? É ético sacrificar a saúde por medalhas? Pressão de patrocinadores, treinadores e até famílias contribui para normalizar o risco.</p>
-      <p>Reflexão crítica: o desporto de alto rendimento valoriza mais a vitória ou o ser humano? A resposta define o futuro do desporto.</p>
+      <p>O doping viola fair-play, saúde e igualdade. Pressão de resultados, patrocinadores e equipas normaliza o risco.</p>
+      <p>Questão central em 2026: o desporto de elite valoriza o ser humano ou apenas a performance a qualquer custo?</p>
+    </div>
+  </section>
+
+  <section id="casos">
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Casos Famosos Recentes e Históricos</h2>
+    <div class="card">
+      <ul style="list-style:none; padding:0;">
+        <li><strong>2025</strong> – Jannik Sinner (ténis): clostebol (contaminação?)</li>
+        <li><strong>2025</strong> – Yeray Álvarez (futebol): erro humano em suplemento</li>
+        <li><strong>Históricos</strong> – Lance Armstrong (ciclismo): EPO + rede complexa</li>
+        <li>– Marion Jones / Ben Johnson: esteroides nos 80s/90s</li>
+        <li>– María Sharapova: meldonium (2016)</li>
+      </ul>
+      <p>Cada caso reforça: "vitória suja" destrói carreiras e credibilidade.</p>
     </div>
   </section>
 
   <section id="conclusao" style="background:#1a0000;">
-    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Conclusão</h2>
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Conclusão</h2>
     <div class="card">
-      <p>O doping não é apenas uma fraude desportiva — é um atentado à saúde, à ética e à própria essência do desporto.</p>
-      <p style="font-size:1.4rem; margin:2rem 0;">A nossa opinião fundamentada: <strong style="color:var(--accent);">A vitória limpa vale infinitamente mais do que qualquer recorde obtido com substâncias proibidas.</strong></p>
-      <p>A educação, a fiscalização rigorosa e a valorização do esforço genuíno são o único caminho para proteger os atletas e preservar o verdadeiro espírito olímpico e desportivo.</p>
+      <p>O doping é fraude, risco de vida e atentado ao desporto puro. Em 2026, com leis mais rigorosas e ciência avançada, a solução passa por educação, fiscalização e valorização do esforço limpo.</p>
+      <p style="font-size:2rem; margin:4rem 0; text-align:center;">Opinião final: <strong style="color:var(--accent);">Só a vitória limpa é verdadeira vitória.</strong></p>
     </div>
   </section>
 
-  <section id="biblio">
-    <h2 style="font-size:4rem; text-align:center; color:var(--accent);">Bibliografia</h2>
+  <section id="webgrafia" style="background: var(--gradient);">
+    <h2 style="font-size:6rem; text-align:center; color:var(--accent);">Webgrafia</h2>
     <div class="card">
-      <ul style="list-style:none; padding:0;">
-        <li>World Anti-Doping Agency (WADA) — Código Mundial Antidopagem (atualizado)</li>
-        <li>Artigos científicos sobre impactos do doping na saúde (PMC, ScienceDirect)</li>
-        <li>Revistas desportivas e jurídicas portuguesas e brasileiras (ex: Revista Brasileira de Medicina do Esporte)</li>
-        <li>Documentos da ADOP (Agência Antidopagem de Portugal)</li>
-        <li>Wikipedia e portais de referência (com consulta cruzada de fontes primárias)</li>
+      <p>Fontes consultadas (março de 2026). Priorizamos documentos oficiais e primários para garantir fiabilidade.</p>
+      <ul class="webgrafia-list">
+        <li><strong>World Anti-Doping Agency (WADA) – Lista de Substâncias e Métodos Proibidos 2026</strong> (em vigor desde 1 de janeiro de 2026).<br>
+          <a href="https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf" target="_blank">PDF oficial da Lista Proibida 2026 (WADA)</a></li>
+        <li>WADA – Resumo das Principais Modificações e Notas Explicativas para a Lista 2026.<br>
+          <a href="https://www.wada-ama.org/sites/default/files/2025-09/2026_list_explanatory_note_en_final_september_2025.pdf" target="_blank">Resumo de alterações 2026 (WADA)</a></li>
+        <li>WADA – Notícia oficial: A Lista Proibida 2026 entrou em vigor.<br>
+          <a href="https://www.wada-ama.org/en/news/wadas-2026-prohibited-list-now-force" target="_blank">WADA’s 2026 Prohibited List is now in force</a></li>
+        <li>Portugal – <strong>Lei n.º 81/2021, de 30 de novembro</strong> (Lei Antidopagem no Desporto – texto integral).<br>
+          <a href="https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3482" target="_blank">Texto consolidado da Lei 81/2021 (PGD Lisboa)</a></li>
+        <li>Portugal – <strong>Portaria n.º 431/2025/1, de 4 de dezembro</strong> (aprova a Lista de Substâncias e Métodos Proibidos para 2026).<br>
+          <a href="https://diariodarepublica.pt/dr/detalhe/portaria/431-2025-962603408" target="_blank">Portaria n.º 431/2025 no Diário da República</a></li>
+        <li>Autoridade Antidopagem de Portugal (ADoP) – Notícia sobre a publicação da Portaria 431/2025.<br>
+          <a href="https://adop.pt/publicada-a-portaria-que-aprova-a-nova-lista-de-substancias-e-metodos-proibidos" target="_blank">Publicada a portaria da nova Lista (ADoP)</a></li>
+        <li>ADoP – Nova Lista da WADA 2026 já em vigor (atualização 2026).<br>
+          <a href="https://adop.pt/nova-lista-de-substancias-e-metodos-proibidos-da-wada-ja-em-vigor-2026" target="_blank">Nova Lista WADA 2026 em vigor (ADoP)</a></li>
+        <li>USADA (EUA) – Guia para Atletas sobre a Lista Proibida 2026.<br>
+          <a href="https://www.usada.org/substances/prohibited-list" target="_blank">2026 Prohibited List – USADA</a></li>
       </ul>
-      <p style="margin-top:2rem; font-style:italic;">Nota: as fontes foram consultadas em março de 2026 e incluem publicações recentes sobre evolução do controlo antidopagem.</p>
+      <div class="webgrafia-note">
+        Todas as fontes foram acedidas em março de 2026. As listas e leis antidopagem são atualizadas anualmente, por isso verifica sempre as versões mais recentes diretamente nos sites oficiais (WADA, Diário da República, ADoP). Em caso de dúvida, consulta a ADoP para informações específicas em Portugal.
+      </div>
     </div>
   </section>
+
+  <div class="btn-top" id="btnTop"><i class="fas fa-arrow-up"></i></div>
 
   <footer>
-    Trabalho de Escola Secundária António Nobre • Telmo Carvalho Nº11 & Tiago Peito Nº12 • 2026
+    Área de Integração • Prof. Celestino Silva • Telmo Carvalho Nº11 & Tiago Peito Nº12 • Escola Secundária António Nobre • 20 Março 2026
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.15 });
+    // Anima cards
+    const observer = new IntersectionObserver(e => e.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }), {threshold:0.2});
+    document.querySelectorAll('.card').forEach(c => observer.observe(c));
 
-    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); }));
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-          behavior: 'smooth'
-        });
+    // Botão topo
+    const btn = document.getElementById('btnTop');
+    window.addEventListener('scroll', () => btn.classList.toggle('show', scrollY > 600));
+    btn.onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+    // QUIZ – 12 perguntas
+    const quizData = [
+      {q:"Lista WADA 2026 entrou em vigor em?", opts:["1 jan 2025","1 jan 2026","1 jul 2026"], cor:1, exp:"1 de janeiro de 2026."},
+      {q:"Substância EPO-mimética adicionada em 2026?", opts:["Ecdisterona","Pegmolesatide","BAM15"], cor:1, exp:"Pegmolesatide (S2)."},
+      {q:"Novo proibido: uso não-diagnóstico de...?", opts:["Cafeína","Monóxido de carbono (CO)","Vitaminas"], cor:1, exp:"CO (M1.4) – aumenta eritropoiese."},
+      {q:"Clarificação em S1: ésteres de esteroides são...?", opts:["Permitidos","Proibidos também","Monitorizados"], cor:1, exp:"Proibidos."},
+      {q:"ADoP gere em Portugal?", opts:["Só internacionais","Controlos nacionais","Nada"], cor:1, exp:"Sim, Autoridade Antidopagem de Portugal."},
+      {q:"Lei antidopagem portuguesa?", opts:["38/2012","81/2021","Nenhuma"], cor:1, exp:"Lei n.º 81/2021."},
+      {q:"Princípio do antidopagem: responsabilidade é...", opts:["Do médico","Estrita – do atleta","Compartilhada"], cor:1, exp:"Estrita: atleta responde sempre."},
+      {q:"Sanção típica 1ª violação grave?", opts:["Advertência","2-4 anos","Multa"], cor:1, exp:"2 a 4 anos."},
+      {q:"Passaporte Biológico monitoriza?", opts:["Desempenho","Variáveis biológicas ao longo do tempo","Treinos"], cor:1, exp:"Biomarcadores para deteção indireta."},
+      {q:"BAM15 é exemplo de...?", opts:["Estimulante","Ativador AMPK (S4)","Anabolizante"], cor:1, exp:"Ativador de AMPK em suplementos."},
+      {q:"ɑ-naphthoflavone é...?", opts:["Aromatase inhibitor","EPO","Cafeína"], cor:1, exp:"Inibidor de aromatase encontrado em suplementos."},
+      {q:"Componentes celulares (mitocôndrias) proibidos em...?", opts:["S4","M3 – Gene/Cell Doping","S1"], cor:1, exp:"M3 – expandido em 2026."}
+    ];
+
+    let idx=0, pts=0;
+    const qEl = document.getElementById('quiz-questions');
+    const prog = document.getElementById('progress');
+    const resEl = document.getElementById('quiz-result');
+    const rstBtn = document.getElementById('restart-btn');
+
+    function load() {
+      if (idx >= quizData.length) return showRes();
+      const qq = quizData[idx];
+      qEl.innerHTML = `<div style="font-size:1.8rem; margin-bottom:2rem;">${idx+1}/${quizData.length} – ${qq.q}</div>
+        ${qq.opts.map((o,i)=>`<div class="option" data-i="${i}">${o}</div>`).join('')}`;
+      prog.style.width = `${(idx/quizData.length)*100}%`;
+
+      document.querySelectorAll('.option').forEach(op => {
+        op.onclick = () => {
+          const ii = parseInt(op.dataset.i);
+          const certo = ii === qq.cor;
+          pts += certo ? 1 : 0;
+          document.querySelectorAll('.option').forEach(o=>o.style.pointerEvents='none');
+          op.classList.add('selected');
+          const fbd = document.createElement('div');
+          fbd.className = `feedback ${certo?'correct':'incorrect'}`;
+          fbd.innerHTML = (certo?'Correto!':'Errado. ') + qq.exp;
+          qEl.appendChild(fbd); fbd.style.display='block';
+          setTimeout(()=>{ idx++; load(); }, 2800);
+        };
       });
-    });
+    }
+
+    function showRes() {
+      qEl.style.display='none';
+      resEl.style.display='block';
+      resEl.innerHTML = `Acertaste <strong>${pts}/${quizData.length}</strong>!<br>
+        ${pts===quizData.length?'Lenda antidoping! 🔥':pts>=9?'Excelente! Mantém o desporto limpo 💪':pts>=6?'Muito bom nível!':'Continua a estudar – o tema salva vidas!'}`;
+      rstBtn.style.display='block';
+    }
+
+    rstBtn.onclick = () => { idx=0; pts=0; qEl.style.display='block'; resEl.style.display='none'; rstBtn.style.display='none'; load(); };
+    load();
   </script>
 </body>
 </html>
